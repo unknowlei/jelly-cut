@@ -40,7 +40,7 @@ button, input {
   padding: 0;
   appearance: none;
 }
-button {
+button, .image-picker {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -54,8 +54,26 @@ button {
 button:active:not(:disabled) { transform: scale(.94); }
 button:disabled { opacity: .32; cursor: default; }
 button[aria-pressed="true"], button[aria-expanded="true"] { color: var(--accent); background: var(--soft); }
-button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-button svg {
+button:focus-visible, input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.image-picker:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.image-picker:has(input:focus:not(:focus-visible)) { outline: none; }
+/* Keep the native file input as the tap target over the entire icon and caption. */
+.image-picker input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  font-size: 16px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.image-picker input::file-selector-button { cursor: pointer; }
+.image-picker:active { background-color: #8a44271a; }
+button svg, .image-picker svg {
   display: block;
   width: 21px;
   height: 21px;
@@ -142,7 +160,7 @@ body.dragging #dropHint { display: block; }
   align-items: center;
   justify-content: space-between;
 }
-.rail-top button, .rail-tools button, .rail-actions button { width: 38px; height: 38px; }
+.rail-top > *, .rail-tools button, .rail-actions button { width: 38px; height: 38px; }
 #upload { gap: 7px; width: 78px; font-weight: 550; }
 #hide { width: 30px; color: #907d71; }
 #hide svg { width: 17px; }
@@ -489,7 +507,7 @@ body.dragging #dropHint { display: block; }
 #backgrounds [aria-pressed="true"] { background: transparent; font-weight: 650; }
 #backgrounds [aria-pressed="true"] img { outline: 2px solid var(--coral); outline-offset: 2px; }
 .tools { border-top: 1px solid #6b45291f; margin-top: 14px; padding-top: 8px; gap: 2px; }
-.tools button { height: 35px; padding: 0 5px; gap: 4px; font-size: 12px; white-space: nowrap; }
+.tools > * { height: 35px; padding: 0 4px; gap: 4px; font-size: 12px; white-space: nowrap; }
 .tools svg { height: 16px; width: 16px; }
 #toast {
   position: fixed;
@@ -509,7 +527,7 @@ body.dragging #dropHint { display: block; }
 }
 #toast.on { opacity: 1; transform: translate(-50%, 0); }
 @media (hover: hover) {
-  button:hover:not(:disabled):not([aria-pressed="true"]) { background-color: #8a442711; }
+  button:hover:not(:disabled):not([aria-pressed="true"]), .image-picker:hover { background-color: #8a442711; }
   #play:hover { filter: brightness(1.055); }
   #editor button:hover:not(:disabled) { background-color: #ffcfbc; }
   #marker:hover { background: transparent; }
@@ -541,7 +559,7 @@ body.dragging #dropHint { display: block; }
 }
 @media (max-height: 385px) {
   #bar { gap: 5px; padding-block: 6px; }
-  .rail-top button, .rail-tools button { height: 30px; }
+  .rail-top > *, .rail-tools button { height: 30px; }
   .rail-actions button, #finish { height: 32px; }
   #controlMode button, #cutAxis button { height: 26px; }
   .rail-status { gap: 2px; padding: 0; }
@@ -565,7 +583,7 @@ body.dragging #dropHint { display: block; }
   #editor { min-height: 40px; }
   #editor button { width: 38px; height: 36px; }
   .segments button { height: 35px; }
-  .tools button { height: 41px; }
+  .tools > * { height: 41px; }
   #seek { height: 32px; }
   #seek::-webkit-slider-thumb { width: 18px; height: 18px; margin-top: -7px; }
   #seek::-moz-range-thumb { width: 14px; height: 14px; }
@@ -579,7 +597,7 @@ body.dragging #dropHint { display: block; }
     top: calc(50% + (var(--safe-top) - var(--safe-bottom)) / 2);
   }
   #bar { padding: 6px 10px; gap: 5px; border-radius: 19px; }
-  .rail-top button, .rail-tools button { height: 36px; width: 40px; }
+  .rail-top > *, .rail-tools button { height: 36px; width: 40px; }
   .rail-actions button, #finish { height: 37px; }
   #controlMode button, #cutAxis button { height: 33px; }
   #play { width: 39px; height: 39px; }
@@ -592,8 +610,12 @@ body.dragging #dropHint { display: block; }
   #options .setting + .setting, #presets + .setting { margin-top: 10px; }
 }
 @media (orientation: landscape) and (max-height: 348px) {
+  #options { padding-block: 8px 6px; }
+  #options .setting + .setting, #presets + .setting { margin-top: 6px; }
+  #presets { margin-top: 6px; }
+  .tools { margin-top: 6px; padding-top: 3px; }
   #bar { gap: 3px; padding-block: 4px; }
-  .rail-top button, .rail-tools button { height: 32px; }
+  .rail-top > *, .rail-tools button { height: 32px; }
   #controlMode button, #cutAxis button { height: 29px; }
   #score { flex-direction: row; justify-content: center; gap: 8px; }
   #best { font-size: 10px; }
@@ -628,7 +650,7 @@ body.dragging #dropHint { display: block; }
     max-height: none;
   }
   .rail-top, .rail-actions, .rail-status, .rail-tools, .hand-mode .rail-tools { display: contents; }
-  .rail-top button, .rail-tools button, .rail-actions button { width: 100%; height: 44px; }
+  .rail-top > *, .rail-tools button, .rail-actions button { width: 100%; height: 44px; }
   #upload { grid-area: 1 / 1; width: 100%; }
   #upload span { display: none; }
   #controlMode { grid-area: 1 / 2 / 2 / 5; }
@@ -682,7 +704,7 @@ body.dragging #dropHint { display: block; }
   #backgrounds button { padding-top: 6px; }
   #backgrounds img { width: min(33px, 80%); }
   #options .segments button { height: 36px; }
-  .tools button { height: 42px; padding: 0 4px; font-size: 13px; }
+  .tools > * { height: 42px; padding: 0 3px; font-size: 13px; }
   #bar [data-tip]::after { display: none; }
   #toast { top: auto; bottom: max(22px, calc(var(--safe-bottom) + 8px)); }
 }
@@ -695,7 +717,7 @@ body.dragging #dropHint { display: block; }
   #saveVideo { font-size: 11px; }
   #options { padding-inline: 9px; }
   #options .segments button, #backgrounds button { font-size: 11px; }
-  .tools button { font-size: 12px; }
+  .tools > * { padding-inline: 2px; font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
@@ -739,6 +761,7 @@ body.dragging #dropHint { display: block; }
     <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3ZM16 8q3 4 0 8m3-11q6 7 0 14"/></symbol>
     <symbol id="i-silent" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Zm13 1 5 5m0-5-5 5"/></symbol>
     <symbol id="i-paste" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="5" rx="2"/><path d="M8 4.5H6a2 2 0 0 0-2 2V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6.5a2 2 0 0 0-2-2h-2M8 12h8M8 16h5"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M2.5 7a2.5 2.5 0 0 1 2.5-2.5h4l2.6 2.7H19A2.5 2.5 0 0 1 21.5 9.7V17a2.5 2.5 0 0 1-2.5 2.5H5A2.5 2.5 0 0 1 2.5 17zM3 10.5h18"/></symbol>
     <symbol id="i-screen" viewBox="0 0 24 24"><path d="M3.5 9V5a1.5 1.5 0 0 1 1.5-1.5h4m6 0h4A1.5 1.5 0 0 1 20.5 5v4m0 6v4a1.5 1.5 0 0 1-1.5 1.5h-4m-6 0H5A1.5 1.5 0 0 1 3.5 19v-4"/></symbol>
   </svg>
 
@@ -758,7 +781,6 @@ body.dragging #dropHint { display: block; }
     </div>
   </main>
   <canvas id="aimLens" width="192" height="192" aria-hidden="true" hidden></canvas>
-  <input id="file" type="file" accept="image/*" hidden>
   <div id="dropHint" role="status">松开以载入图片</div>
   <div id="toast" role="status" aria-live="polite"></div>
   <aside id="dock" aria-label="切割控制">
@@ -793,6 +815,10 @@ body.dragging #dropHint { display: block; }
       </div>
       <div class="tools">
         <button id="again"><svg><use href="#i-restart"/></svg>重置</button>
+        <label class="image-picker" id="browse" title="从文件选择图片">
+          <svg aria-hidden="true"><use href="#i-folder"/></svg>文件
+          <input type="file" id="browseFile" aria-label="从文件选择图片">
+        </label>
         <button id="paste" aria-label="粘贴图片" title="粘贴图片 · Ctrl+V"><svg><use href="#i-paste"/></svg>粘贴</button>
         <button id="sound" aria-pressed="true"><svg><use href="#i-sound"/></svg>音效</button>
         <button id="fullscreen"><svg><use href="#i-screen"/></svg><span>全屏</span></button>
@@ -800,7 +826,10 @@ body.dragging #dropHint { display: block; }
     </section>
     <div id="bar" class="glass">
       <div class="rail-top">
-        <button id="upload" aria-label="选择图片" data-tip="选图 · 拖入 · Ctrl+V"><svg><use href="#i-photo"/></svg><span>选图</span></button>
+        <label id="upload" class="image-picker" data-tip="选图 · 拖入 · Ctrl+V">
+          <svg aria-hidden="true"><use href="#i-photo"/></svg><span>选图</span>
+          <input id="file" type="file" accept="image/*" aria-label="选择图片">
+        </label>
         <button id="hide" aria-label="隐藏控制栏，点空白处恢复" data-tip="收起 · H"><svg><use href="#i-hide"/></svg></button>
       </div>
       <div id="controlMode" class="segments" role="group" aria-label="切割方式">
@@ -8012,7 +8041,23 @@ class HandControl {
 
 
 function isImageFile(file) {
-  return file && (file.type.startsWith('image/') || /\.(png|jpe?g|jfif|webp|avif|gif|bmp)$/i.test(file.name));
+  return file && (file.type.startsWith('image/') || /\.(png|jpe?g|jfif|webp|avif|gif|bmp|heic|heif|svg)$/i.test(file.name));
+}
+
+function bindImagePicker(input) {
+  input.addEventListener('click', () => {
+    // Do not hide the input or its settings panel before the native picker opens.
+    if (hand.active) hand.stop();
+    if (animation?.type === 'play') togglePlay();
+    else if (hand.active || animation) pause();
+  });
+  input.addEventListener('change', () => {
+    const file = input.files[0];
+    input.value = '';
+    if (!file) return;
+    if (!input.accept && !isImageFile(file)) return notice('请选择图片文件');
+    openPhoto(file);
+  });
 }
 
 function transferImage(transfer) {
@@ -8780,15 +8825,9 @@ async function openPhoto(file, announce = true) {
   }
 }
 
-function choosePhoto() {
-  if (hand.active) hand.stop();
-  if (hand.active || animation) pause();
-  showOptions(false);
-  fileInput.click();
-}
-
 function onKey(event) {
   if (event.altKey || event.ctrlKey || event.metaKey || event.isComposing) return;
+  if (event.target.type === 'file' && (event.key === ' ' || event.key === 'Enter')) return;
   if (event.key === 'Escape') {
     document.body.classList.remove('dragging');
     if (document.activeElement === limitInput) limitInput.value = state.limit;
@@ -8811,7 +8850,10 @@ function onKey(event) {
     case ' ': togglePlay(); break;
     case 'arrowright': nextCut(); break;
     case 'arrowleft': goTo(state.count - 1); break;
-    case 'o': choosePhoto(); break;
+    case 'o':
+      if (byId('dock').inert) focusView(false);
+      fileInput.click();
+      break;
     case 'r': restartCurrent(); break;
     case 't': switchControl(!hand.active); break;
     case 'x': if (hand.active) hand.setAxis(!hand.horizontal); break;
@@ -8831,12 +8873,9 @@ function attachControls() {
   setupCutTiers();
   byId('automatic').onclick = () => switchControl(false);
   byId('hand').onclick = () => switchControl(true);
-  byId('upload').onclick = choosePhoto;
+  bindImagePicker(fileInput);
+  bindImagePicker(byId('browseFile'));
   byId('paste').onclick = pasteFromClipboard;
-  fileInput.onchange = () => {
-    openPhoto(fileInput.files[0]);
-    fileInput.value = '';
-  };
   byId('restart').onclick = restartCurrent;
   byId('again').onclick = () => {
     restartCurrent();
